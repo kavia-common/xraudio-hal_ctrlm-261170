@@ -81,7 +81,7 @@ ctrlm_hal_input_obj_t* rf4ce_ff_obj_get() {
 
 xraudio_hal_input_obj_t rf4ce_ff_xraudio_hal_input_open(xraudio_input_format_t format, xraudio_device_input_configuration_t *configuration, json_t *obj_config) {
    if(g_rf4ce_ff.xraudio_state != XRAUDIO_STATE_INIT) {
-      XLOGD_ERROR("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
+      XLOGD_TELEMETRY("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
       return(NULL);
    }
    sem_wait(&g_rf4ce_ff.semaphore);
@@ -105,7 +105,7 @@ xraudio_hal_input_obj_t rf4ce_ff_xraudio_hal_input_open(xraudio_input_format_t f
 
 void rf4ce_ff_xraudio_hal_input_close(void) {
    if(g_rf4ce_ff.xraudio_state != XRAUDIO_STATE_OPEN) {
-      XLOGD_ERROR("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
+      XLOGD_TELEMETRY("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
       return;
    }
 
@@ -174,7 +174,7 @@ ctrlm_hal_input_object_t rf4ce_ff_ctrlm_hal_open(const xraudio_input_format_t *f
    sem_wait(&g_rf4ce_ff.semaphore);
 
    if(g_rf4ce_ff.xraudio_state != XRAUDIO_STATE_CLOSED) {
-      XLOGD_ERROR("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
+      XLOGD_TELEMETRY("invalid xraudio state <%s>", xraudio_state_str(g_rf4ce_ff.xraudio_state));
    }
 
    g_rf4ce_ff.ctrlm_is_open = true;

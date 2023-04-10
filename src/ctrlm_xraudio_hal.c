@@ -554,7 +554,7 @@ ctrlm_hal_input_object_t ctrlm_xraudio_hal_input_session_req(const ctrlm_hal_inp
       session_request.header.type   = XRAUDIO_MSG_TYPE_SESSION_REQUEST;
       session_request.header.source = ctrlm_hal_input_device_to_xraudio(obj, input_params->device);
       if(!g_ctrlm_hal_obj.async_callback((void *)&session_request)) {
-         XLOGD_ERROR("Unable to acquire session");
+         XLOGD_TELEMETRY("Unable to acquire session");
          obj->ctrlm_close(false);
          return(NULL);
       }
